@@ -1,0 +1,9 @@
+.lake/
+release/
+*.zip
+audit/*.log
+extended/SmallTest.lean
+*.olean
+*.ilean
+__pycache__/
+audit/*-Axioms.txt

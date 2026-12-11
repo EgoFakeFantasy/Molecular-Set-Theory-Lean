@@ -1,0 +1,6 @@
+name = "MST"
+version = "0.1.0"
+defaultTargets = ["MST"]
+
+[[lean_lib]]
+name = "MST"

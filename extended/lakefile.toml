@@ -1,0 +1,15 @@
+name = "MSTMath"
+version = "0.1.0"
+defaultTargets = ["MSTMath"]
+
+[[require]]
+name = "MST"
+path = ".."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "eba3d887fc52c98627f4b81507c0efc3096e91b9"
+
+[[lean_lib]]
+name = "MSTMath"
