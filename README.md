@@ -1,5 +1,7 @@
 # Molecular Set Theory in Lean 4
 
+[中文](README.zh-CN.md) | [English](README.md)
+
 A count tells us how many molecules are present. It does not tell us which ones took part in an event.
 
 Here is a sharper version of the problem. Two individuals of the same kind are present at the start of a history. One takes part in the first event. In one version it takes part again; in the other version its partner takes the second turn. Even if you had the **entire set of named individuals at every instant**, you could not distinguish the two histories. But one event graph contains an edge from the first event to the second and the other does not. The difference survives every permitted renaming.
