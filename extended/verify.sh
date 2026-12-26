@@ -12,7 +12,8 @@ lake env lean Axioms.lean > "$log"
 cat "$log"
 python3 ../audit/allowed_axioms.py "$log"
 (echo "import MSTMath"; cat ../audit/All.lean) | lake env lean --stdin
-# Lean 4.33.0-rc1 LeanChecker.replayFromFresh imports the indicated module
+python3 ../scripts/replay.py MSTMath
+# LeanChecker.replayFromFresh imports the indicated module
 # and replays env.constants.map₁ against a newly created empty environment.
 # The root imports the complete package, including its transitive dependencies.
 lake env leanchecker --fresh -v MSTMath

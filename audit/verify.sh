@@ -14,6 +14,6 @@ cat axioms.log
 python3 "$base/audit/allowed_axioms.py" axioms.log
 if grep -q -E 'sorryAx|^error:' axioms.log; then exit 1; fi
 lake env lean --stdin < "$base/audit/All.lean"
-lake env leanchecker -v MST
+python3 "$base/scripts/replay.py" MST
 lake env leanchecker --fresh -v MST
 echo VERIFIED

@@ -13,7 +13,7 @@ theorem descend_at (c : X → Y) (a : X → Z) (d : Z) (h : ConstantOnFibres c a
     descend c a d (c x) = a x := by
   classical
   have hi : image c (c x) := ⟨x,rfl⟩
-  simp only [descend, dif_pos hi]
+  simp only [descend, dite_eq_left hi]
   exact h _ _ hi.choose_spec
 theorem O1 (c : X → Y) (a : X → Z) (d : Z) :
     (∃ γ : Y → Z, a = γ ∘ c) ↔ ConstantOnFibres c a := by

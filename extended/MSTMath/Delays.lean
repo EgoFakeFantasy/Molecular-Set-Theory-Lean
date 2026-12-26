@@ -36,8 +36,8 @@ def feasible (E : Edges) (sink : Nat) (T : ℝ) (t : Nat → ℝ) : Prop :=
 theorem path_lower (E : Edges) {s T t} (ht : feasible E s T t) (v : Nat) (hv : v ≤ s) :
     ∀ d ∈ lengths E v, d ≤ t v := by
   classical
-  induction v using Nat.strong_induction_on with
-  | h v ih =>
+  induction v using Nat.strongRecOn with
+  | ind v ih =>
     intro d hd
     rw [lengths] at hd
     rcases Finset.mem_insert.mp hd with rfl | hm

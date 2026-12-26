@@ -47,4 +47,6 @@ lake exe cache get
 sh verify.sh
 ```
 
+Both projects use Lean 4.37.1. The extension pins Mathlib v4.37.1. Both scripts require Python 3. They replay each compiled module with `leanchecker` and send every project theorem, including private ones, together with its dependencies to the independent Lean4Lean kernel through Lean's export format.
+
 The first script builds the core in a temporary directory. The second builds the mathematical extensions against the local core. For a fully clean project build, start from a fresh checkout. The two audit lists expose the dependencies of [core](audit/Axioms.lean) and [extended](extended/Axioms.lean) results individually. A [separate scan](audit/All.lean) checks **every project declaration** in the imported modules, including generated declarations, for dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The scripts also run Lean's `leanchecker --fresh` on the aggregate imports. These checks establish what follows from the Lean definitions. Whether those definitions capture the intended question still needs a reader's judgment.

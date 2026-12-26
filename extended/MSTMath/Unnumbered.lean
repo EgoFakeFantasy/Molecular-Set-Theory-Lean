@@ -84,15 +84,15 @@ theorem exists_numbered [Fintype E] :
 the journal, then transporting the labels back, recovers every original
 wire at its original boundary and port numbers. -/
 theorem realize_unnumbered [Fintype E] [LinearOrder T] (G : S.Net (·≤·))
-    (r : S.NativeRetention) {Old : Type u} (given : Fin S.ins.length → Old) (one : Function.Injective given)
-    (species : Old → A) (typed : ∀ i, species (given i) = (S.ins.get i).1) :
+    (r : S.NativeRetention) {Old : Type u} («given» : Fin S.ins.length → Old) (one : Function.Injective «given»)
+    (species : Old → A) (typed : ∀ i, species («given» i) = (S.ins.get i).1) :
     ∃ (v : Fin (Fintype.card E) ≃ E)
       (L : Frame.CheckedLog (S.frame v) (Old ⊕ ((e:(S.frame v).E) × (S.frame v).Output e)) (·≤·)),
       Frame.LocalRules (S.frame v) (S.retention v r) L ∧
-      (∀ i, L.emit (.inl i) = .inl (given i)) ∧
+      (∀ i, L.emit (.inl i) = .inl («given» i)) ∧
       ∀ s, S.snkBack v (L.decode.wire.toFun s) = G.wire (S.srcBack v s) := by
   obtain ⟨v,D,recovers⟩ := G.exists_numbered
-  obtain ⟨L,loc,eq,h⟩ := Frame.T3_realize D (S.retention v r) given one species typed
+  obtain ⟨L,loc,eq,h⟩ := Frame.T3_realize D (S.retention v r) «given» one species typed
   exact ⟨v,L,loc,h,eq ▸ recovers⟩
 end Net
 end Interfaces

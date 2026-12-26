@@ -196,19 +196,19 @@ end Run
 /-- Any correctly typed distinct input assignment obtains a finite extension
 by actual output ports, a raw transcript with the required birth and retention
 checks, and exact recovery of the original physical graph. -/
-theorem T3_realize {Old : Type u} (given : Fin F.ins.length → Old) (inj : Function.Injective given)
-    (species : Old → A) (correct : ∀ i, species (given i) = F.srcSort (.inl i)) :
+theorem T3_realize {Old : Type u} («given» : Fin F.ins.length → Old) (inj : Function.Injective «given»)
+    (species : Old → A) (correct : ∀ i, species («given» i) = F.srcSort (.inl i)) :
     ∃ L : CheckedLog F (Old ⊕ ((v:F.E) × F.Output v)) (· ≤ ·),
-      LocalRules F r L ∧ L.decode = D ∧ ∀ i, L.emit (.inl i) = .inl (given i) := by
+      LocalRules F r L ∧ L.decode = D ∧ ∀ i, L.emit (.inl i) = .inl («given» i) := by
   let names := actual D r inj
   let ty : (Old ⊕ ((v:F.E) × F.Output v)) → A := Sum.elim species (fun p => F.srcSort (.inr p))
   have ok (s) : ty (names.name s) = F.srcSort s := by
-    change ty ((((lines D r).code s).1).map given id) = F.srcSort s
+    change ty ((((lines D r).code s).1).map «given» id) = F.srcSort s
     rw [origin_sort D r s]
     cases eq : ((lines D r).code s).1 with
     | inl i => exact correct i
     | inr t => rfl
-  exact ⟨names.journal ty ok,names.journal_valid ty ok,names.T3_graph_roundtrip ty ok,label_input D r given⟩
+  exact ⟨names.journal ty ok,names.journal_valid ty ok,names.T3_graph_roundtrip ty ok,label_input D r «given»⟩
 namespace CheckedLog
 variable {N : Type u} (L : CheckedLog F N (· ≤ ·)) (r : F.Retention)
 theorem replay_typed (h : LocalRules F r L) (s) :

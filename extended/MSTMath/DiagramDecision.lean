@@ -41,7 +41,7 @@ theorem correct_iso (p q:Term S le a b) :
     · contradiction
   · rintro ⟨v,e,h⟩
     refine ⟨v,?_⟩
-    rw [checkIso,dif_pos e]; exact decide_eq_true h
+    rw [checkIso,dite_eq_left e]; exact decide_eq_true h
 theorem decideDiagram_correct (lr : ∀ t,le t t) (lt : ∀ {s t u},le s t→le t u→le s u)
     (p q:Term S le a b) : decideDiagram p q=true ↔ Eqn lr lt p q :=
   (correct_iso p q).trans (T2 lr lt p q).symm

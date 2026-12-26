@@ -1,5 +1,7 @@
 name = "MSTMath"
 version = "0.1.0"
+# Keep the existing whole-file visibility when importing modular Mathlib files.
+allowNonModules = true
 defaultTargets = ["MSTMath"]
 
 [[require]]
@@ -8,8 +10,8 @@ path = ".."
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "eba3d887fc52c98627f4b81507c0efc3096e91b9"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
 
 [[lean_lib]]
 name = "MSTMath"

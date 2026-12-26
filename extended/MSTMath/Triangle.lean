@@ -20,7 +20,7 @@ def e12 : Finset V := {1,2}
 def fill : Finset V := {0,1,2}
 def z : Space V := basisVector e01 + basisVector e02 + basisVector e12
 theorem fill_boundary : boundary (basisVector fill) = z := by
-  rw [boundary_single,faces,if_pos (show 1<fill.card by decide)]
+  rw [boundary_single,faces,ite_eq_left (show 1<fill.card by decide)]
   have d0 : fill.erase 0=e12 := by decide
   have d1 : fill.erase 1=e02 := by decide
   have d2 : fill.erase 2=e01 := by decide
@@ -80,19 +80,19 @@ def v0 : Finset V := {0}
 def v1 : Finset V := {1}
 def v2 : Finset V := {2}
 theorem simp01 : boundary (basisVector e01) = basisVector v0 + basisVector v1 := by
-  rw [boundary_single,faces,if_pos (show 1<e01.card by decide)]
+  rw [boundary_single,faces,ite_eq_left (show 1<e01.card by decide)]
   have a : e01.erase 0=v1 := by decide
   have b : e01.erase 1=v0 := by decide
   change ∑ i ∈ ({0,1}:Finset V), basisVector (e01.erase i) = _
   simp [a,b,add_comm]
 theorem simp02 : boundary (basisVector e02) = basisVector v0 + basisVector v2 := by
-  rw [boundary_single,faces,if_pos (show 1<e02.card by decide)]
+  rw [boundary_single,faces,ite_eq_left (show 1<e02.card by decide)]
   have a : e02.erase 0=v2 := by decide
   have b : e02.erase 2=v0 := by decide
   change ∑ i ∈ ({0,2}:Finset V), basisVector (e02.erase i) = _
   simp [a,b,add_comm]
 theorem simp12 : boundary (basisVector e12) = basisVector v1 + basisVector v2 := by
-  rw [boundary_single,faces,if_pos (show 1<e12.card by decide)]
+  rw [boundary_single,faces,ite_eq_left (show 1<e12.card by decide)]
   have a : e12.erase 1=v2 := by decide
   have b : e12.erase 2=v1 := by decide
   change ∑ i ∈ ({1,2}:Finset V), basisVector (e12.erase i) = _

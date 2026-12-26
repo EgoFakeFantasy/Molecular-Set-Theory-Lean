@@ -25,7 +25,7 @@ private theorem swapErase (s : Finset X) (i j : X) :
 theorem boundary_faces (s : Finset X) : boundary (faces s) = 0 := by
   classical
   by_cases h : 1 < s.card
-  · rw [faces,if_pos h,map_sum]
+  · rw [faces,ite_eq_left h,map_sum]
     simp only [boundary_single]
     by_cases big : 2 < s.card
     · let D := (s ×ˢ s).filter (fun p : X × X => p.1 ≠ p.2)
@@ -100,20 +100,20 @@ theorem natural_basis (f : X → Y) (s : Finset X) :
   classical
   by_cases inj : Set.InjOn f (s : Set X)
   · have card := Finset.card_image_of_injOn inj
-    rw [vertexImage,if_pos card,boundary_single]
+    rw [vertexImage,ite_eq_left card,boundary_single]
     by_cases large : 1 < s.card
-    · simp only [faces,card,if_pos large,map_sum,push_single]
+    · simp only [faces,card,ite_eq_left large,map_sum,push_single]
       rw [Finset.sum_image (by simpa using inj)]
       apply Finset.sum_congr rfl
       intro i hi
       have child : Set.InjOn f (s.erase i : Finset X) :=
         inj.mono (fun _ hx => Finset.mem_of_mem_erase hx)
-      rw [vertexImage,if_pos (Finset.card_image_of_injOn child),image_erase_good f s i hi inj]
+      rw [vertexImage,ite_eq_left (Finset.card_image_of_injOn child),image_erase_good f s i hi inj]
     · simp [faces,card,large]
   · have hc := Finset.card_image_iff.not.mpr inj
-    rw [vertexImage,if_neg hc,map_zero]
+    rw [vertexImage,ite_eq_right hc,map_zero]
     by_cases large : 1 < s.card
-    · rw [faces,if_pos large,map_sum]
+    · rw [faces,ite_eq_left large,map_sum]
       simp only [push_single]
       obtain ⟨i,hi,j,hj,he,ne⟩ : ∃ i ∈ s, ∃ j ∈ s, f i = f j ∧ i ≠ j := by
         by_contra! none

@@ -100,55 +100,55 @@ theorem origin_sort (s : F.Src) : F.srcSort s = F.srcSort ((lines D r).code s).1
 /-- Boundary labels embed literally on the left, and genuinely new labels are
 the unique unpaired output ports on the right. No ambient infinite supply
 of simultaneous molecules is postulated. -/
-def label {Old : Type u} (given : Fin F.ins.length → Old) (s : F.Src) :
+def label {Old : Type u} («given» : Fin F.ins.length → Old) (s : F.Src) :
     Old ⊕ ((v : F.E) × F.Output v) :=
-  ((lines D r).code s).1.map given id
+  ((lines D r).code s).1.map «given» id
 
-theorem label_input {Old : Type u} (given : Fin F.ins.length → Old) (i) :
-    label D r given (.inl i) = .inl (given i) := by
+theorem label_input {Old : Type u} («given» : Fin F.ins.length → Old) (i) :
+    label D r «given» (.inl i) = .inl («given» i) := by
   unfold label
   rw [(lines D r).code_none (s:=.inl i) rfl]; rfl
 
-theorem label_continues {Old : Type u} (given : Fin F.ins.length → Old) {x y}
-    (h : parent D r y = some x) : label D r given y = label D r given x := by
+theorem label_continues {Old : Type u} («given» : Fin F.ins.length → Old) {x y}
+    (h : parent D r y = some x) : label D r «given» y = label D r «given» x := by
   unfold label; rw [(lines D r).code_some (show (lines D r).parent y = some x from h)]
 
-theorem label_new {Old : Type u} (given : Fin F.ins.length → Old) (v j)
-    (h : r.prev v j = none) : label D r given (.inr ⟨v,j⟩) = .inr ⟨v,j⟩ := by
+theorem label_new {Old : Type u} («given» : Fin F.ins.length → Old) (v j)
+    (h : r.prev v j = none) : label D r «given» (.inr ⟨v,j⟩) = .inr ⟨v,j⟩ := by
   unfold label
   rw [(lines D r).code_none (s:=.inr ⟨v,j⟩) (by simp [lines,parent,prevSink,h])]; rfl
 
-theorem label_inj_origin {Old : Type u} {given : Fin F.ins.length → Old}
-    (inj : ∀ {i j}, given i = given j → i=j) {x y} (h : label D r given x = label D r given y) :
+theorem label_inj_origin {Old : Type u} {«given» : Fin F.ins.length → Old}
+    (inj : ∀ {i j}, «given» i = «given» j → i=j) {x y} (h : label D r «given» x = label D r «given» y) :
     ((lines D r).code x).1 = ((lines D r).code y).1 := by
   unfold label at h
   cases e : ((lines D r).code x).1 <;> cases a : ((lines D r).code y).1 <;> simp [e,a] at h ⊢
   · exact inj h
   · exact h
 
-theorem frontier_nodup {Old : Type u} {given : Fin F.ins.length → Old}
-    (inj : ∀ {i j}, given i = given j → i=j) {n x y}
+theorem frontier_nodup {Old : Type u} {«given» : Fin F.ins.length → Old}
+    (inj : ∀ {i j}, «given» i = «given» j → i=j) {n x y}
     (hx : F.born x ≤ n ∧ n < F.readAt (D.wire.toFun x))
     (hy : F.born y ≤ n ∧ n < F.readAt (D.wire.toFun y))
-    (same : label D r given x = label D r given y) : x=y :=
+    (same : label D r «given» x = label D r «given» y) : x=y :=
   (lines D r).no_duplicate_at_cut (fun s => F.readAt (D.wire.toFun s))
     (fun e => Nat.le_of_eq (parent_cut D r e)) hx hy (label_inj_origin D r inj same)
 
 /-- The recorded identity at a consuming port. -/
-def takeLabel {Old : Type u} (given : Fin F.ins.length → Old) (p : F.Snk) :=
-  label D r given (D.wire.invFun p)
+def takeLabel {Old : Type u} («given» : Fin F.ins.length → Old) (p : F.Snk) :=
+  label D r «given» (D.wire.invFun p)
 
 /-- The wire source is exactly the last preceding producer of the recorded
 identity. This rule consults only labels, birth order, and the consumer rank,
 not a stored adjacency table on the right of the equivalence. -/
-theorem readback {Old : Type u} {given : Fin F.ins.length → Old}
-    (inj : ∀ {i j}, given i = given j → i=j) (p : F.Snk) (x : F.Src) :
+theorem readback {Old : Type u} {«given» : Fin F.ins.length → Old}
+    (inj : ∀ {i j}, «given» i = «given» j → i=j) (p : F.Snk) (x : F.Src) :
     x = D.wire.invFun p ↔
-      label D r given x = takeLabel D r given p ∧ F.born x < F.readAt p ∧
-      ∀ y, label D r given y = takeLabel D r given p → F.born y < F.readAt p → F.born y ≤ F.born x := by
+      label D r «given» x = takeLabel D r «given» p ∧ F.born x < F.readAt p ∧
+      ∀ y, label D r «given» y = takeLabel D r «given» p → F.born y < F.readAt p → F.born y ≤ F.born x := by
   let s := D.wire.invFun p
   have bound : F.born s < F.readAt p := by simpa [s,D.wire.rightInv] using D.order s
-  have latest : ∀ y, label D r given y = takeLabel D r given p → F.born y < F.readAt p → y=s ∨ (lines D r).Before y s := by
+  have latest : ∀ y, label D r «given» y = takeLabel D r «given» p → F.born y < F.readAt p → y=s ∨ (lines D r).Before y s := by
     intro y hy byt
     rcases (lines D r).same_origin (label_inj_origin D r inj hy) with e|e|e
     · exact .inl e

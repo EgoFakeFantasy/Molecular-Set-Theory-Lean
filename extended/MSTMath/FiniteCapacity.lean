@@ -22,13 +22,15 @@ theorem capacity_card [Fintype A] {n : Nat} (c : Population.Capacity A n) :
 theorem population_card [Fintype A] [Fintype B] {n : Nat} (c : Population.Capacity A n)
     (P : Population A B) : Fintype.card B = 2^n := by
   classical
-  calc Fintype.card B = Fintype.card (Set A) := Fintype.card_congr (asEquiv (P.M1 c))
+  calc Fintype.card B = Fintype.card (Set A) :=
+        Fintype.card_congr ((asEquiv (P.M1 c)).trans Set.memEquiv.symm)
        _ = _ := by rw [Fintype.card_set,capacity_card c]
 
 theorem selector_card [Fintype A] [Fintype (Selector A)] :
     Fintype.card (Selector A) = 2^(Fintype.card A) := by
   classical
-  calc Fintype.card (Selector A) = Fintype.card (Set A) := Fintype.card_congr (asEquiv Selector.S1).symm
+  calc Fintype.card (Selector A) = Fintype.card (Set A) :=
+        Fintype.card_congr ((asEquiv Selector.S1).symm.trans Set.memEquiv.symm)
        _ = _ := Fintype.card_set
 
 theorem mr_cards : Fintype.card MST.Loop.F = 4 ∧ Fintype.card MST.Loop.R = 16 ∧

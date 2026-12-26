@@ -45,4 +45,6 @@ lake exe cache get
 sh verify.sh
 ```
 
+两个工程都使用 Lean 4.37.1，扩展库锁定 Mathlib v4.37.1。两个脚本都需要 Python 3。它们用 `leanchecker` 逐模块回放，再通过 Lean 导出格式把所有项目定理（含私有定理）及其依赖交给独立实现 Lean4Lean 检查。
+
 第一个脚本在临时目录构建核心，第二个使用本地核心构建扩展。要完全从头构建，请使用新检出的仓库。[核心](audit/Axioms.lean)和[扩展](extended/Axioms.lean)分别列出结果依赖。[独立扫描](audit/All.lean)覆盖导入模块中的每个项目声明，包括自动生成的声明，只允许 `propext`、`Classical.choice` 和 `Quot.sound`。脚本还对汇总导入运行 `leanchecker --fresh`。读者可据此核对定义的推论，并独立判断定义是否忠实于原问题。

@@ -53,7 +53,7 @@ theorem legalize (a : O) (w : List I) :
         fun x => by rw [execute,right_sort,h,F.map_comp]⟩
     · obtain ⟨b,f,v,hv,hl,h⟩ := ih a
       exact ⟨b,f,v,hv,Nat.le.step hl,fun x => by
-        rw [execute,show step A F i ⟨a,x⟩ = ⟨a,x⟩ from dif_neg e,h]⟩
+        rw [execute,show step A F i ⟨a,x⟩ = ⟨a,x⟩ from dite_eq_right e,h]⟩
 
 omit [DecidableEq O] in
 theorem see_iff {a} {x y : F.carrier a} :

@@ -79,7 +79,7 @@ theorem diagram_semantics (N:Model L) (ρ:Assignment N e.C) :
       by_cases eq:x=y
       · exact eq
       · have k := D s x y
-        rw [eqRow,if_neg eq,holds_neg] at k; exact (k h).elim
+        rw [eqRow,ite_eq_right eq,holds_neg] at k; exact (k h).elim
     · intro s y
       obtain ⟨z,h,hz⟩ := (holds_covers _ _ _).1 (C s) y
       obtain ⟨x,_,rfl⟩ := List.mem_map.1 h
@@ -89,9 +89,9 @@ theorem diagram_semantics (N:Model L) (ρ:Assignment N e.C) :
       have h := P p v
       unfold pRow at h
       cases r:M.pred p v with
-      | true => simp only [r,if_true] at h; exact h
+      | true => simp only [r,ite_true] at h; exact h
       | false =>
-        simp only [r,Bool.false_eq_true,if_false,holds_neg,holds] at h
+        simp only [r,Bool.false_eq_true,ite_false,holds_neg,holds] at h
         exact Bool.eq_false_iff.2 h
   · intro h
     refine ⟨?_,?_,h.fn,?_⟩
@@ -108,9 +108,9 @@ theorem diagram_semantics (N:Model L) (ρ:Assignment N e.C) :
       have e' := h.pred p v
       unfold pRow
       cases r:M.pred p v with
-      | true => simp only [if_true]; exact e'.trans r
+      | true => simp only [ite_true]; exact e'.trans r
       | false =>
-        simp only [Bool.false_eq_true,if_false,holds_neg,holds]
+        simp only [Bool.false_eq_true,ite_false,holds_neg,holds]
         exact Bool.eq_false_iff.1 (e'.trans r)
 def sentence : Formula L [] := (conj (rows k tab e)).close
 /-- Each finite characteristic sentence is in the original language and

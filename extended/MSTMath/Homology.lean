@@ -39,7 +39,7 @@ theorem differential {K : Finset X → Prop} (cl : closedFaces K) (k : Nat) :
   apply span_le.mpr
   rintro _ ⟨s,hs,hk,rfl⟩
   change boundary (basisVector s) ∈ stock K k
-  rw [boundary_single,faces,if_pos (show 1 < s.card by omega)]
+  rw [boundary_single,faces,ite_eq_left (show 1 < s.card by omega)]
   apply Submodule.sum_mem
   intro i hi
   exact subset_span ⟨s.erase i,cl _ _ hs (Finset.erase_subset _ _),by rw [Finset.card_erase_of_mem hi,hk]; omega,rfl⟩

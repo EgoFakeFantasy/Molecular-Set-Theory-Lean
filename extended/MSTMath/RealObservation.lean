@@ -68,7 +68,7 @@ theorem all_solutions {e : ℝ} (h : pair c a e) (g : Y → ℝ) :
 theorem midpoint_fits {e : ℝ} (h : pair c a e) : fits c a e (mid c a) := by
   apply (all_solutions c a h _).mpr
   intro y hn
-  rw [mid, if_pos hn]
+  rw [mid, ite_eq_left hn]
   have hd := diam_bound c a h hn
   constructor <;> linarith
 

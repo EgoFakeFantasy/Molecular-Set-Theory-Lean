@@ -13,7 +13,8 @@ theorem noisy_stochastic [DecidableEq S] (f : S → S) (ν : Distribution S) {e 
     (lo : 0 ≤ e) (hi : e ≤ 1) : Stochastic (noisy f ν e) := by
   constructor
   · intro s t
-    exact add_nonneg (mul_nonneg (sub_nonneg.2 hi) (by split <;> norm_num))
+    have nonneg : (0 : ℝ) ≤ (if f s = t then 1 else 0) := by split <;> norm_num
+    exact add_nonneg (mul_nonneg (sub_nonneg.2 hi) nonneg)
       (mul_nonneg lo (ν.property.1 _))
   · ext s
     have h := ν.property.2

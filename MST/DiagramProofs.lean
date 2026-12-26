@@ -36,8 +36,8 @@ theorem expand (ρ:Assignment M C) (p:Formula L C) :
     have g := H.2.1 s (term M ρ x) (term M ρ y)
     simp only [holds,sub]
     constructor
-    · intro h; rw [eqRow,if_pos h] at g; exact u.eqT (g.eqT v.eqS)
-    · intro h; rw [eqRow,if_neg h] at g
+    · intro h; rw [eqRow,ite_eq_left h] at g; exact u.eqT (g.eqT v.eqS)
+    · intro h; rw [eqRow,ite_eq_right h] at g
       apply Der.impI
       apply (g.add _).mp
       exact (u.eqS.add _).eqT (Der.here.eqT (v.add _))
@@ -47,9 +47,9 @@ theorem expand (ρ:Assignment M C) (p:Formula L C) :
     unfold pRow at g
     simp only [holds,sub]
     constructor
-    · intro h; simp only [h,if_true] at g
+    · intro h; simp only [h,ite_true] at g
       exact Der.predCongr p (fun i=>(ih i).eqS) g
-    · intro h; simp only [if_neg h] at g
+    · intro h; simp only [ite_eq_right h] at g
       apply Der.impI; apply (g.add _).mp
       exact Der.predCongr p (fun i=>(ih i).add _) .here
   | imp p q hp hq =>

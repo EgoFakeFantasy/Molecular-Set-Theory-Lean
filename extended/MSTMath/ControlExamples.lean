@@ -152,7 +152,7 @@ theorem not_laws :
   constructor
   · intro w j
     rw [expect_level,expect_level]
-    norm_num [levelView,center,ends,v3]; norm_num [show (2:X) ≠ 0 by decide,show (2:X) ≠ 1 by decide]
+    norm_num [levelView,center,ends,v3]
   · norm_num [probOf,center,ends,v3,Fin.sum_univ_three,level,liftColumn,show (2:X) ≠ 0 by decide,show (2:X) ≠ 1 by decide]
 
 theorem physical_points :

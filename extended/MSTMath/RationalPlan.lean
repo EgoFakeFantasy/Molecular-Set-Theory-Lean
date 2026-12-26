@@ -50,7 +50,7 @@ theorem good (k : Nat) : dual ν (atN k) := by
     apply scan_dual
     intro i j
     have h : i = j := Subsingleton.elim (α:=Fin 1) i j
-    rw [if_pos h]; rfl
+    rw [ite_eq_left h]; rfl
   | succ k ih => exact scan_dual _ _ _ ih _
 
 theorem first (k : Nat) : keptFirst (atN k) none := by

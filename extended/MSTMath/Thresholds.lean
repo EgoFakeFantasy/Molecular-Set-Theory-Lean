@@ -146,7 +146,7 @@ theorem impossibility
     (complete : ∀ G, (∀ N : Model L, holds N (empty _) core →
       ∀ c : B N, PopulationFinite c → ¬ ∀ q, G q → accepts c q) → refutes G) : False := by
   classical
-  have all := complete (Set.range threshold) (by
+  have all := complete (fun q => q ∈ Set.range threshold) (by
     intro N _ c h m; exact no_finite_state c h (fun n => m _ ⟨n,rfl⟩))
   obtain ⟨qs,sub,j⟩ := support _ all
   have extract : ∀ l : List (Formula L [state]), (∀ q ∈ l, q ∈ Set.range threshold) →

@@ -65,10 +65,10 @@ theorem rename_at (s : F.Src) :
   exact Subtype.ext (b.at_origin s).symm
 
 end Run
-def actual {Old : Type u} {given : Fin F.ins.length → Old} (inj : Function.Injective given) :
+def actual {Old : Type u} {«given» : Fin F.ins.length → Old} (inj : Function.Injective «given») :
     Run D r (Old ⊕ ((v : F.E) × F.Output v)) where
-  name := label D r given
-  carry h := label_continues D r given h
+  name := label D r «given»
+  carry h := label_continues D r «given» h
   distinctBirths := by
     intro x y h
     have hh := label_inj_origin D r (@inj) h

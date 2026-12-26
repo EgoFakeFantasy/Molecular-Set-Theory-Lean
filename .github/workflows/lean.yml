@@ -1,0 +1,40 @@
+name: Lean proof verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          lake-package-directory: extended
+      - name: Fetch the pinned Mathlib imports
+        working-directory: extended
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t imports < <(git grep -h '^import Mathlib' -- '*.lean' | awk '{print $2}' | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+      - name: Verify MST in a clean directory
+        run: sh audit/verify.sh
+      - name: Verify the mathematical extensions
+        run: sh extended/verify.sh
